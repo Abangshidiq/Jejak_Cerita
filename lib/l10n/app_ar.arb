@@ -1,0 +1,190 @@
+{
+  "@@locale": "ar",
+
+  "appName": "أثر الحكاية",
+
+  "home": "الرئيسية",
+  "story": "قصة",
+  "stories": "القصص",
+  "album": "ألبوم",
+  "albums": "الألبومات",
+  "profile": "الملف الشخصي",
+  "favorite": "المفضلة",
+  "settings": "الإعدادات",
+  "language": "اللغة",
+
+  "login": "تسجيل الدخول",
+  "logout": "تسجيل الخروج",
+  "register": "إنشاء حساب",
+  "signUp": "إنشاء حساب",
+  "google": "جوجل",
+
+  "email": "البريد الإلكتروني",
+  "password": "كلمة المرور",
+
+  "forgotPassword": "هل نسيت كلمة المرور؟",
+  "alreadyHaveAccount": "هل لديك حساب بالفعل؟",
+  "dontHaveAccount": "ليس لديك حساب؟",
+
+  "welcomeBack": "مرحبًا بعودتك!",
+  "loginContinue": "سجل الدخول للمتابعة.",
+
+  "orSignInWith": "أو سجل الدخول باستخدام",
+  "orSignUpWith": "أو أنشئ حسابًا باستخدام",
+
+  "halo": "مرحبًا!",
+  "haloName": "مرحبًا، {name}!",
+  "@haloName": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+
+  "search": "بحث",
+  "searchAlbum": "ابحث عن ألبوم...",
+  "searchStory": "ابحث عن قصة...",
+  "searchLocation": "ابحث عن موقع...",
+  "searchAll": "ابحث عن الألبومات أو القصص أو المواقع...",
+
+  "title": "العنوان",
+  "description": "الوصف",
+  "location": "الموقع",
+
+  "pickLocation": "اختر الموقع",
+  "chooseLocation": "اختر الموقع",
+
+  "save": "حفظ",
+  "saveStory": "حفظ القصة",
+
+  "add": "إضافة",
+  "addStory": "إضافة قصة",
+  "addPhoto": "إضافة صورة",
+  "createStory": "إنشاء قصة",
+  "createAlbum": "إنشاء ألبوم",
+
+  "edit": "تعديل",
+  "editStory": "تعديل القصة",
+  "editAlbum": "تعديل الألبوم",
+  "editPhoto": "تعديل الصورة",
+  "changePhoto": "تغيير الصورة",
+  "changeName": "تغيير الاسم",
+
+  "delete": "حذف",
+  "deleteStory": "حذف القصة",
+  "deleteAlbum": "حذف الألبوم",
+
+  "cancel": "إلغاء",
+  "yes": "نعم",
+  "no": "لا",
+
+  "warning": "تحذير",
+  "lastWarning": "التحذير الأخير",
+
+  "deleteAlbumQuestion": "حذف الألبوم؟",
+  "deleteAlbumConfirm": "هل أنت متأكد من حذف هذا الألبوم؟",
+
+  "deleteStoryConfirm": "هل أنت متأكد من حذف هذه القصة؟",
+  "deleteStoryWarning": "سيتم حذف القصة نهائيًا، هل تريد المتابعة؟",
+  "stillDeleteStory": "هل ما زلت تريد حذف هذه القصة؟",
+
+  "storySaved": "تم حفظ القصة بنجاح",
+  "storyUpdated": "تم تحديث القصة بنجاح",
+  "storyDeleted": "تم حذف القصة بنجاح",
+
+  "albumCreated": "تم إنشاء الألبوم بنجاح",
+
+  "profilePhotoUpdated": "تم تحديث صورة الملف الشخصي",
+  "nameUpdated": "تم تغيير الاسم بنجاح",
+
+  "loginGoogleSuccess": "تم تسجيل الدخول عبر جوجل بنجاح",
+  "registerSuccess": "تم إنشاء الحساب بنجاح",
+
+  "emptyAlbum": "لا توجد ألبومات بعد",
+  "emptyStory": "لا توجد قصص بعد",
+  "emptyStoryAlbum": "لا توجد قصص في هذا الألبوم",
+  "emptyLocation": "لا يوجد موقع بعد",
+
+  "latestStory": "أحدث القصص",
+
+  "storyCount": "{count} قصة",
+  "@storyCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+
+  "albumName": "اسم الألبوم",
+  "enterAlbumTitle": "أدخل عنوان الألبوم",
+  "enterNewName": "أدخل الاسم الجديد",
+
+  "emptyField": "جميع الحقول مطلوبة",
+  "titleRequired": "عنوان الألبوم مطلوب",
+  "titleContentRequired": "العنوان والمحتوى مطلوبان",
+
+  "passwordNotMatch": "كلمات المرور غير متطابقة",
+
+  "albumNotFound": "لم يتم العثور على ألبوم بهذا الاسم",
+  "allStoryAdded": "تمت إضافة جميع القصص إلى الألبوم بالفعل",
+
+  "withoutAlbum": "اتركه فارغًا إذا بدون ألبوم",
+
+  "copyIdSuccess": "تم نسخ المعرف بنجاح",
+
+  "changeNameLimit": "يمكن تغيير الاسم مرة كل 14 يومًا فقط",
+
+  "joinJejakCerita": "انضم إلى Jejak Cerita!",
+
+  "errorTakePhoto": "فشل التقاط الصورة: {error}",
+  "@errorTakePhoto": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+
+  "errorChangeName": "فشل تغيير الاسم: {error}",
+  "@errorChangeName": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+
+  "errorSaveStory": "فشل حفظ القصة: {error}",
+  "@errorSaveStory": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+
+  "errorUpdate": "فشل التحديث: {error}",
+  "@errorUpdate": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+
+  "errorUploadPhoto": "فشل رفع الصورة: {error}",
+  "@errorUploadPhoto": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+
+  "googleLoginError": "فشل تسجيل الدخول عبر جوجل: {error}",
+  "@googleLoginError": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+
+  "generalError": "خطأ: {error}",
+  "@generalError": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+
+  "id": "المعرف",
+
+  "locationPermissionsDenied":
+      "تم رفض إذن الموقع"
+}

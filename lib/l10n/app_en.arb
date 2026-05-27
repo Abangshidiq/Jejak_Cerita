@@ -1,0 +1,191 @@
+{
+  "@@locale": "en",
+
+  "appName": "Jejak Cerita",
+
+  "home": "Home",
+  "story": "Story",
+  "stories": "Stories",
+  "album": "Album",
+  "albums": "Albums",
+  "profile": "Profile",
+  "favorite": "Favorite",
+  "settings": "Settings",
+  "language": "Language",
+
+  "login": "Login",
+  "logout": "Logout",
+  "register": "Register",
+  "signUp": "Sign Up",
+  "google": "Google",
+
+  "email": "Email",
+  "password": "Password",
+
+  "forgotPassword": "Forgot Password?",
+  "alreadyHaveAccount": "Already have an account?",
+  "dontHaveAccount": "Don’t have an account?",
+
+  "welcomeBack": "Welcome back!",
+  "loginContinue": "Log in to continue.",
+
+  "orSignInWith": "Or sign in with",
+  "orSignUpWith": "Or sign up with",
+
+  "halo": "Hello!",
+
+  "haloName": "Hello, {name}!",
+  "@haloName": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+
+  "search": "Search",
+  "searchAlbum": "Search album...",
+  "searchStory": "Search story...",
+  "searchLocation": "Search location...",
+  "searchAll": "Search albums, stories, or locations...",
+
+  "title": "Title",
+  "description": "Description",
+  "location": "Location",
+
+  "pickLocation": "Pick Location",
+  "chooseLocation": "Choose location",
+
+  "save": "Save",
+  "saveStory": "Save Story",
+
+  "add": "Add",
+  "addStory": "Add Story",
+  "addPhoto": "Add Photo",
+  "createStory": "Create Story",
+  "createAlbum": "Create Album",
+
+  "edit": "Edit",
+  "editStory": "Edit Story",
+  "editAlbum": "Edit Album",
+  "editPhoto": "Edit Photo",
+  "changePhoto": "Change Photo",
+  "changeName": "Change Name",
+
+  "delete": "Delete",
+  "deleteStory": "Delete Story",
+  "deleteAlbum": "Delete Album",
+
+  "cancel": "Cancel",
+  "yes": "Yes",
+  "no": "No",
+
+  "warning": "Warning",
+  "lastWarning": "Final Warning",
+
+  "deleteAlbumQuestion": "Delete album?",
+  "deleteAlbumConfirm": "Are you sure you want to delete this album?",
+
+  "deleteStoryConfirm": "Are you sure you want to delete this story?",
+  "deleteStoryWarning": "Deleted stories will be permanently removed, are you sure you want to continue?",
+  "stillDeleteStory": "Still want to delete this story?",
+
+  "storySaved": "Story saved successfully",
+  "storyUpdated": "Story updated successfully",
+  "storyDeleted": "Story deleted successfully",
+
+  "albumCreated": "Album created successfully",
+
+  "profilePhotoUpdated": "Profile photo updated successfully",
+  "nameUpdated": "Name updated successfully",
+
+  "loginGoogleSuccess": "Google login successful",
+  "registerSuccess": "Registration successful",
+
+  "emptyAlbum": "No albums yet",
+  "emptyStory": "No stories yet",
+  "emptyStoryAlbum": "No stories in this album yet",
+  "emptyLocation": "No location yet",
+
+  "latestStory": "Latest Stories",
+
+  "storyCount": "{count} stories",
+  "@storyCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+
+  "albumName": "Album name",
+  "enterAlbumTitle": "Enter album title",
+  "enterNewName": "Enter new name",
+
+  "emptyField": "All fields are required",
+  "titleRequired": "Album title is required",
+  "titleContentRequired": "Title and content are required",
+
+  "passwordNotMatch": "Passwords do not match",
+
+  "albumNotFound": "Album with that name was not found",
+  "allStoryAdded": "All stories have already been added to the album",
+
+  "withoutAlbum": "Leave empty if without album",
+
+  "copyIdSuccess": "ID copied successfully",
+
+  "changeNameLimit": "Name can only be changed every 14 days",
+
+  "joinJejakCerita": "Join Jejak Cerita!",
+
+  "errorTakePhoto": "Failed to take photo: {error}",
+  "@errorTakePhoto": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+
+  "errorChangeName": "Failed to change name: {error}",
+  "@errorChangeName": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+
+  "errorSaveStory": "Failed to save story: {error}",
+  "@errorSaveStory": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+
+  "errorUpdate": "Failed to update: {error}",
+  "@errorUpdate": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+
+  "errorUploadPhoto": "Failed to upload photo: {error}",
+  "@errorUploadPhoto": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+
+  "googleLoginError": "Google login failed: {error}",
+  "@googleLoginError": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+
+  "generalError": "Error: {error}",
+  "@generalError": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+
+  "id": "ID",
+
+  "locationPermissionsDenied":
+      "Location permission denied"
+}

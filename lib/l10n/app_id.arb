@@ -1,0 +1,191 @@
+{
+  "@@locale": "id",
+
+  "appName": "Jejak Cerita",
+
+  "home": "Beranda",
+  "story": "Cerita",
+  "stories": "Cerita",
+  "album": "Album",
+  "albums": "Album",
+  "profile": "Profil",
+  "favorite": "Favorit",
+  "settings": "Pengaturan",
+  "language": "Bahasa",
+
+  "login": "Masuk",
+  "logout": "Keluar",
+  "register": "Daftar",
+  "signUp": "Daftar",
+  "google": "Google",
+
+  "email": "Email",
+  "password": "Password",
+
+  "forgotPassword": "Lupa Password?",
+  "alreadyHaveAccount": "Sudah punya akun?",
+  "dontHaveAccount": "Belum punya akun?",
+
+  "welcomeBack": "Selamat datang kembali!",
+  "loginContinue": "Masuk untuk melanjutkan.",
+
+  "orSignInWith": "Atau masuk dengan",
+  "orSignUpWith": "Atau daftar dengan",
+
+  "halo": "Halo!",
+
+  "haloName": "Halo, {name}!",
+  "@haloName": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+
+  "search": "Cari",
+  "searchAlbum": "Cari album...",
+  "searchStory": "Cari cerita...",
+  "searchLocation": "Cari lokasi...",
+  "searchAll": "Cari album, cerita, atau lokasi...",
+
+  "title": "Judul",
+  "description": "Deskripsi",
+  "location": "Lokasi",
+
+  "pickLocation": "Pilih Lokasi",
+  "chooseLocation": "Pilih lokasi",
+
+  "save": "Simpan",
+  "saveStory": "Simpan Cerita",
+
+  "add": "Tambah",
+  "addStory": "Tambah Cerita",
+  "addPhoto": "Tambah Foto",
+  "createStory": "Buat Cerita",
+  "createAlbum": "Buat Album",
+
+  "edit": "Ubah",
+  "editStory": "Ubah Cerita",
+  "editAlbum": "Ubah Album",
+  "editPhoto": "Ubah Foto",
+  "changePhoto": "Ubah Foto",
+  "changeName": "Ganti Nama",
+
+  "delete": "Hapus",
+  "deleteStory": "Hapus Cerita",
+  "deleteAlbum": "Hapus Album",
+
+  "cancel": "Batal",
+  "yes": "Ya",
+  "no": "Tidak",
+
+  "warning": "Peringatan",
+  "lastWarning": "Peringatan Terakhir",
+
+  "deleteAlbumQuestion": "Hapus album?",
+  "deleteAlbumConfirm": "Yakin ingin menghapus album ini?",
+
+  "deleteStoryConfirm": "Apakah kamu yakin ingin menghapus cerita ini?",
+  "deleteStoryWarning": "Cerita yang sudah dihapus akan hilang permanen, masih yakin ingin menghapus cerita ini?",
+  "stillDeleteStory": "Tetap ingin menghapus cerita?",
+
+  "storySaved": "Cerita berhasil disimpan",
+  "storyUpdated": "Cerita berhasil diperbarui",
+  "storyDeleted": "Cerita berhasil dihapus",
+
+  "albumCreated": "Album berhasil dibuat",
+
+  "profilePhotoUpdated": "Foto profil berhasil diubah",
+  "nameUpdated": "Nama berhasil diubah",
+
+  "loginGoogleSuccess": "Login Google berhasil",
+  "registerSuccess": "Pendaftaran berhasil",
+
+  "emptyAlbum": "Belum ada album",
+  "emptyStory": "Belum ada cerita",
+  "emptyStoryAlbum": "Belum ada cerita di album",
+  "emptyLocation": "Belum ada lokasi",
+
+  "latestStory": "Cerita Terbaru",
+
+  "storyCount": "{count} cerita",
+  "@storyCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+
+  "albumName": "Nama album",
+  "enterAlbumTitle": "Masukkan judul album",
+  "enterNewName": "Masukkan nama baru",
+
+  "emptyField": "Semua field harus diisi",
+  "titleRequired": "Judul album wajib diisi",
+  "titleContentRequired": "Judul dan isi wajib diisi",
+
+  "passwordNotMatch": "Password tidak sama",
+
+  "albumNotFound": "Album dengan nama tersebut belum ada",
+  "allStoryAdded": "Semua cerita sudah ada di album",
+
+  "withoutAlbum": "Kosongkan jika tanpa album",
+
+  "copyIdSuccess": "ID berhasil disalin",
+
+  "changeNameLimit": "Nama hanya bisa diganti setiap 14 hari",
+
+  "joinJejakCerita": "Gabung Jejak Cerita!",
+
+  "errorTakePhoto": "Gagal mengambil foto: {error}",
+  "@errorTakePhoto": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+
+  "errorChangeName": "Gagal mengganti nama: {error}",
+  "@errorChangeName": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+
+  "errorSaveStory": "Gagal menyimpan cerita: {error}",
+  "@errorSaveStory": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+
+  "errorUpdate": "Gagal memperbarui: {error}",
+  "@errorUpdate": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+
+  "errorUploadPhoto": "Gagal mengunggah foto: {error}",
+  "@errorUploadPhoto": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+
+  "googleLoginError": "Login Google gagal: {error}",
+  "@googleLoginError": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+
+  "generalError": "Error: {error}",
+  "@generalError": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+
+  "id": "ID",
+
+  "locationPermissionsDenied":
+      "Izin lokasi ditolak"
+}
