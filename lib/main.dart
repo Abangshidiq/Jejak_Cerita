@@ -307,18 +307,9 @@ class _MainNavigationPageState
                   index;
             });
 
-            // PINDAH HALAMAN
-            pageController.animateToPage(
-
+            // PINDAH INSTAN
+            pageController.jumpToPage(
               index,
-
-              duration:
-                  const Duration(
-                milliseconds: 300,
-              ),
-
-              curve:
-                  Curves.easeInOut,
             );
           },
         ),
