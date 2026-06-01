@@ -16,7 +16,7 @@
         android:name="android.permission.ACCESS_BACKGROUND_LOCATION"/>
 
     <application
-        android:label="jejak_cerita"
+        android:label="JejakCerita"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
 

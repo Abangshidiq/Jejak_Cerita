@@ -3,9 +3,11 @@ import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:photo_view/photo_view.dart';
+
 
 import 'package:jejak_cerita/l10n/app_localizations.dart';
 
@@ -352,11 +354,483 @@ class _StoryOnClickPageState
   // =========================
   // EDIT STORY
   // =========================
-  void editStory() {
+  Future<void> editStory() async {
 
-    // MASUKKAN FUNCTION EDIT
-    // MILIKMU SEBELUMNYA
-  }
+    final l10n =
+    AppLocalizations.of(context)!;
+
+    final titleC =
+    TextEditingController(
+    text:
+    widget.story["title"],
+    );
+
+    final contentC =
+    TextEditingController(
+    text:
+    widget.story["content"],
+    );
+
+    final locationC =
+    TextEditingController(
+    text:
+    widget.story["location"],
+    );
+
+    List<dynamic> photos =
+    List.from(
+    widget.story["photos"] ?? [],
+    );
+
+    await showModalBottomSheet(
+    context: context,
+
+    
+    isScrollControlled: true,
+
+    backgroundColor:
+        Colors.white,
+
+    shape:
+        const RoundedRectangleBorder(
+      borderRadius:
+          BorderRadius.vertical(
+        top: Radius.circular(
+          30,
+        ),
+      ),
+    ),
+
+    builder: (_) {
+
+      return StatefulBuilder(
+        builder:
+            (
+          context,
+          setSheetState,
+        ) {
+
+          return Padding(
+            padding:
+                EdgeInsets.only(
+              left: 20,
+              right: 20,
+              top: 20,
+
+              bottom:
+                  MediaQuery.of(
+                context,
+              ).viewInsets.bottom +
+                      20,
+            ),
+
+            child:
+                SingleChildScrollView(
+              child: Column(
+                mainAxisSize:
+                    MainAxisSize.min,
+
+                crossAxisAlignment:
+                    CrossAxisAlignment
+                        .start,
+
+                children: [
+
+                  Text(
+                    l10n.editStory,
+
+                    style:
+                        const TextStyle(
+                      fontSize:
+                          24,
+
+                      fontWeight:
+                          FontWeight.bold,
+                    ),
+                  ),
+
+                  const SizedBox(
+                    height: 24,
+                  ),
+
+                  TextField(
+                    controller:
+                        titleC,
+
+                    decoration:
+                        InputDecoration(
+                      hintText:
+                          l10n.title,
+
+                      filled: true,
+
+                      fillColor:
+                          const Color(
+                        0xfff3f4f6,
+                      ),
+
+                      border:
+                          OutlineInputBorder(
+                        borderRadius:
+                            BorderRadius.circular(
+                          16,
+                        ),
+
+                        borderSide:
+                            BorderSide.none,
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(
+                    height: 16,
+                  ),
+
+                  TextField(
+                    controller:
+                        locationC,
+
+                    decoration:
+                        InputDecoration(
+                      hintText:
+                          l10n.location,
+
+                      filled: true,
+
+                      fillColor:
+                          const Color(
+                        0xfff3f4f6,
+                      ),
+
+                      border:
+                          OutlineInputBorder(
+                        borderRadius:
+                            BorderRadius.circular(
+                          16,
+                        ),
+
+                        borderSide:
+                            BorderSide.none,
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(
+                    height: 16,
+                  ),
+
+                  TextField(
+                    controller:
+                        contentC,
+
+                    maxLines: 5,
+
+                    decoration:
+                        InputDecoration(
+                      hintText:
+                          l10n.story,
+
+                      filled: true,
+
+                      fillColor:
+                          const Color(
+                        0xfff3f4f6,
+                      ),
+
+                      border:
+                          OutlineInputBorder(
+                        borderRadius:
+                            BorderRadius.circular(
+                          16,
+                        ),
+
+                        borderSide:
+                            BorderSide.none,
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(
+                    height: 20,
+                  ),
+
+                  Wrap(
+                    spacing: 10,
+                    runSpacing: 10,
+
+                    children: [
+
+                      ...photos.map(
+                        (e) {
+
+                          return Stack(
+                            children: [
+
+                              ClipRRect(
+                                borderRadius:
+                                    BorderRadius.circular(
+                                  18,
+                                ),
+
+                                child:
+                                    buildImage(
+                                  e.toString(),
+
+                                  width:
+                                      90,
+
+                                  height:
+                                      90,
+                                ),
+                              ),
+
+                              Positioned(
+                                right: 0,
+                                top: 0,
+
+                                child:
+                                    GestureDetector(
+                                  onTap: () {
+
+                                    setSheetState(
+                                      () {
+
+                                        photos.remove(
+                                          e,
+                                        );
+                                      },
+                                    );
+                                  },
+
+                                  child:
+                                      Container(
+                                    padding:
+                                        const EdgeInsets.all(
+                                      4,
+                                    ),
+
+                                    decoration:
+                                        const BoxDecoration(
+                                      color:
+                                          Colors.red,
+
+                                      shape:
+                                          BoxShape.circle,
+                                    ),
+
+                                    child:
+                                        const Icon(
+                                      Icons.close,
+
+                                      size:
+                                          14,
+
+                                      color:
+                                          Colors.white,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          );
+                        },
+                      ),
+
+                      GestureDetector(
+                        onTap: () async {
+
+                          final result =
+                              await ImagePicker()
+                                  .pickMultiImage(
+                            imageQuality:
+                                70,
+                          );
+
+                          if (result
+                              .isEmpty) {
+                            return;
+                          }
+
+                          setSheetState(
+                            () {
+
+                              photos.addAll(
+                                result.map(
+                                  (e) =>
+                                      e.path,
+                                ),
+                              );
+                            },
+                          );
+                        },
+
+                        child: Container(
+                          width: 90,
+                          height: 90,
+
+                          decoration:
+                              BoxDecoration(
+                            color:
+                                const Color(
+                              0xfff3f4f6,
+                            ),
+
+                            borderRadius:
+                                BorderRadius.circular(
+                              18,
+                            ),
+                          ),
+
+                          child:
+                              const Icon(
+                            Icons.add,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(
+                    height: 30,
+                  ),
+
+                  SizedBox(
+                    width:
+                        double.infinity,
+
+                    child:
+                        ElevatedButton(
+                      style:
+                          ElevatedButton.styleFrom(
+                        backgroundColor:
+                            const Color(
+                          0xff2563eb,
+                        ),
+
+                        shape:
+                            RoundedRectangleBorder(
+                          borderRadius:
+                              BorderRadius.circular(
+                            18,
+                          ),
+                        ),
+
+                        padding:
+                            const EdgeInsets.symmetric(
+                          vertical: 16,
+                        ),
+                      ),
+
+                      onPressed:
+                          () async {
+
+                        try {
+
+                          await FirebaseFirestore
+                              .instance
+                              .collection(
+                                "stories",
+                              )
+                              .doc(
+                                widget.storyId,
+                              )
+                              .update({
+
+                            "title":
+                                titleC.text
+                                    .trim(),
+
+                            "location":
+                                locationC.text
+                                    .trim(),
+
+                            "content":
+                                contentC.text
+                                    .trim(),
+
+                            "photos":
+                                photos,
+
+                            "coverImage":
+                                photos.isNotEmpty
+                                    ? photos.first
+                                    : "assets/cover.png",
+                          });
+
+                          if (!mounted) {
+                            return;
+                          }
+
+                          Navigator.pop(
+                            context,
+                          );
+
+                          setState(() {
+
+                            widget.story[
+                                    "title"] =
+                                titleC.text;
+
+                            widget.story[
+                                    "location"] =
+                                locationC.text;
+
+                            widget.story[
+                                    "content"] =
+                                contentC.text;
+
+                            widget.story[
+                                    "photos"] =
+                                photos;
+
+                            widget.story[
+                                    "coverImage"] =
+                                photos.isNotEmpty
+                                    ? photos.first
+                                    : "assets/cover.png";
+                          });
+
+                          ScaffoldMessenger.of(
+                            context,
+                          ).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                l10n.storyUpdated,
+                              ),
+                            ),
+                          );
+
+                        } catch (e) {
+
+                          ScaffoldMessenger.of(
+                            context,
+                          ).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                l10n.errorUpdate(
+                                e.toString(),
+                                ),
+                              ),
+                            ),
+                          );
+                        }
+                      },
+
+                      child:
+                          Text(
+                        l10n.save,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      );
+    },
+);
+}
 
   // =========================
   // DELETE STORY

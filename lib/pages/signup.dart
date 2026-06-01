@@ -3,26 +3,19 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
+import 'package:jejak_cerita/main.dart';
+
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
 
   @override
-  State<RegisterPage> createState() =>
-      _RegisterPageState();
+  State<RegisterPage> createState() => _RegisterPageState();
 }
 
-class _RegisterPageState
-    extends State<RegisterPage> {
-
-  final emailController =
-      TextEditingController();
-
-  final passController =
-      TextEditingController();
-
-  final confirmPassController =
-      TextEditingController();
-
+class _RegisterPageState extends State<RegisterPage> {
+  final emailController = TextEditingController();
+  final passController = TextEditingController();
+  final confirmPassController = TextEditingController();
   bool isLoading = false;
 
   @override
@@ -33,617 +26,346 @@ class _RegisterPageState
     super.dispose();
   }
 
-  // =========================
-  // REGISTER EMAIL
-  // =========================
   Future<void> register() async {
-
-    final email =
-        emailController.text.trim();
-
-    // Username otomatis dari email
+    final email = emailController.text.trim();
     final username = email
         .split("@")[0]
-        .replaceAll(
-          RegExp(r'\s+'),
-          '',
-        )
-        .replaceAll(
-          RegExp(r'[^a-zA-Z0-9]'),
-          '',
-        )
+        .replaceAll(RegExp(r'\s+'), '')
+        .replaceAll(RegExp(r'[^a-zA-Z0-9]'), '')
         .toLowerCase();
+    final password = passController.text.trim();
+    final confirmPassword = confirmPassController.text.trim();
 
-    final password =
-        passController.text.trim();
-
-    final confirmPassword =
-        confirmPassController.text
-            .trim();
-
-    // VALIDASI
-    if (email.isEmpty ||
-        password.isEmpty ||
-        confirmPassword.isEmpty) {
-
-      ScaffoldMessenger.of(context)
-          .showSnackBar(
-        const SnackBar(
-          content: Text(
-            "Semua field harus diisi",
-          ),
-        ),
+    if (email.isEmpty || password.isEmpty || confirmPassword.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("All fields must be filled")),
       );
-
       return;
     }
 
-    // PASSWORD TIDAK SAMA
     if (password != confirmPassword) {
-
-      ScaffoldMessenger.of(context)
-          .showSnackBar(
-        const SnackBar(
-          content: Text(
-            "Password tidak sama",
-          ),
-        ),
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Passwords do not match")),
       );
-
       return;
     }
 
     try {
+      setState(() => isLoading = true);
 
-      setState(
-        () => isLoading = true,
-      );
+      final credential = await FirebaseAuth.instance
+          .createUserWithEmailAndPassword(email: email, password: password);
 
-      final credential =
-          await FirebaseAuth.instance
-              .createUserWithEmailAndPassword(
-        email: email,
-        password: password,
-      );
+      final user = credential.user;
+      if (user == null) throw Exception("Failed to create user");
 
-      final user =
-          credential.user;
-
-      if (user == null) {
-
-        throw Exception(
-          "User gagal dibuat",
-        );
-      }
-
-      // SAVE USER KE FIRESTORE
-      await FirebaseFirestore.instance
-          .collection("users")
-          .doc(user.uid)
-          .set({
-
+      await FirebaseFirestore.instance.collection("users").doc(user.uid).set({
         "uid": user.uid,
-
         "name": username,
-
         "email": email,
-
         "provider": "email",
-
-        "createdAt":
-            FieldValue.serverTimestamp(),
+        "createdAt": FieldValue.serverTimestamp(),
       });
 
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context)
-          .showSnackBar(
-        const SnackBar(
-          content: Text(
-            "Register berhasil",
-          ),
-        ),
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Registration successful")),
       );
 
-      // KEMBALI KE LOGIN
       Navigator.pop(context);
-
     } on FirebaseAuthException catch (e) {
-
       if (!mounted) return;
-
-      ScaffoldMessenger.of(context)
-          .showSnackBar(
-        SnackBar(
-          content: Text(
-            e.message ??
-                "Auth Error",
-          ),
-        ),
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(e.message ?? "Auth Error")),
       );
-
     } catch (e) {
-
       if (!mounted) return;
-
-      ScaffoldMessenger.of(context)
-          .showSnackBar(
-        SnackBar(
-          content: Text(
-            "Error: $e",
-          ),
-        ),
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("Error: $e")),
       );
-
     } finally {
-
-      if (mounted) {
-
-        setState(
-          () => isLoading = false,
-        );
-      }
+      if (mounted) setState(() => isLoading = false);
     }
   }
 
-  // =========================
-  // GOOGLE SIGN IN
-  // =========================
-  Future<void>
-      signInWithGoogle() async {
-
+  Future<void> signInWithGoogle() async {
     try {
+      setState(() => isLoading = true);
 
-      setState(
-        () => isLoading = true,
-      );
-
-      final GoogleSignIn
-          googleSignIn =
-          GoogleSignIn();
-
-      // BERSIHKAN SESSION LAMA
+      final googleSignIn = GoogleSignIn();
       await googleSignIn.signOut();
 
-      // PILIH AKUN GOOGLE
-      final GoogleSignInAccount?
-          googleUser =
-          await googleSignIn.signIn();
-
-      // USER CANCEL
+      final googleUser = await googleSignIn.signIn();
       if (googleUser == null) {
-
-        if (mounted) {
-
-          setState(
-            () => isLoading = false,
-          );
-        }
-
+        if (mounted) setState(() => isLoading = false);
         return;
       }
 
-      final GoogleSignInAuthentication
-          googleAuth =
-          await googleUser.authentication;
-
-      final credential =
-          GoogleAuthProvider
-              .credential(
-
-        accessToken:
-            googleAuth.accessToken,
-
-        idToken:
-            googleAuth.idToken,
+      final googleAuth = await googleUser.authentication;
+      final credential = GoogleAuthProvider.credential(
+        accessToken: googleAuth.accessToken,
+        idToken: googleAuth.idToken,
       );
 
       final userCredential =
-          await FirebaseAuth.instance
-              .signInWithCredential(
-        credential,
-      );
+          await FirebaseAuth.instance.signInWithCredential(credential);
+      final user = userCredential.user;
+      if (user == null) throw Exception("Google login failed");
 
-      final user =
-          userCredential.user;
+      final username = (user.displayName ?? "")
+          .replaceAll(RegExp(r'\s+'), '')
+          .replaceAll(RegExp(r'[^a-zA-Z0-9]'), '')
+          .toLowerCase();
 
-      if (user == null) {
-
-        throw Exception(
-          "Google login gagal",
-        );
-      }
-
-      // USERNAME OTOMATIS
-      final username =
-          (user.displayName ?? "")
-              .replaceAll(
-                RegExp(r'\s+'),
-                '',
-              )
-              .replaceAll(
-                RegExp(
-                  r'[^a-zA-Z0-9]',
-                ),
-                '',
-              )
-              .toLowerCase();
-
-      // SAVE FIRESTORE
-      await FirebaseFirestore.instance
-          .collection("users")
-          .doc(user.uid)
-          .set({
-
+      await FirebaseFirestore.instance.collection("users").doc(user.uid).set({
         "uid": user.uid,
-
         "name": username,
-
-        "email":
-            user.email ?? "",
-
-        "photoUrl":
-            user.photoURL ?? "",
-
+        "email": user.email ?? "",
+        "photoUrl": user.photoURL ?? "",
         "provider": "google",
-
-        "createdAt":
-            FieldValue.serverTimestamp(),
-
-      }, SetOptions(
-        merge: true,
-      ));
+        "createdAt": FieldValue.serverTimestamp(),
+      }, SetOptions(merge: true));
 
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context)
-          .showSnackBar(
-        const SnackBar(
-          content: Text(
-            "Login Google berhasil",
-          ),
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(
+          builder: (_) => MainNavigationPage(onChangeLanguage: (_) {}),
         ),
+        (route) => false,
       );
-
-      Navigator.pop(context);
-
     } catch (e) {
-
       if (!mounted) return;
-
-      ScaffoldMessenger.of(context)
-          .showSnackBar(
-        SnackBar(
-          content: Text(
-            "Google login gagal: $e",
-          ),
-        ),
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("Google login failed: $e")),
       );
-
     } finally {
-
-      if (mounted) {
-
-        setState(
-          () => isLoading = false,
-        );
-      }
+      if (mounted) setState(() => isLoading = false);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
-      backgroundColor: Colors.white,
-
+      resizeToAvoidBottomInset: false,
       body: Stack(
         children: [
 
-          // =========================
+          // ========================
           // BACKGROUND
-          // =========================
-          Container(
-            decoration:
-                const BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage(
-                  "assets/pegunungan.png",
-                ),
-                fit: BoxFit.cover,
+          // ========================
+          Positioned.fill(
+            child: Image.asset("assets/pegunungan.png", fit: BoxFit.cover),
+          ),
+
+          // ========================
+          // LOGO — atur top & height sesuai selera
+          // ========================
+          Positioned(
+            top: 52,      // jarak dari atas layar (pixel)
+            left: 0,
+            right: 0,
+            child: Center(
+              child: Image.asset(
+                "assets/logo.png",
+                height: 60,   // ukuran logo (pixel)
+                fit: BoxFit.contain,
               ),
             ),
           ),
 
-          SingleChildScrollView(
-            child: Padding(
-              padding:
-                  const EdgeInsets.symmetric(
-                horizontal: 24,
-                vertical: 40,
+          // ========================
+          // FORM CARD
+          // ========================
+          Positioned(
+            top: 160,     // jarak card dari atas layar (pixel)
+            left: 20,
+            right: 20,
+            bottom: 0,
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
+              decoration: BoxDecoration(
+                color: Colors.white.withOpacity(0.93),
+                borderRadius: const BorderRadius.only(
+                  topLeft: Radius.circular(24),
+                  topRight: Radius.circular(24),
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.08),
+                    blurRadius: 20,
+                    offset: const Offset(0, -4),
+                  ),
+                ],
               ),
-
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
 
-                  const SizedBox(
-                    height: 30,
-                  ),
-
-                  // =========================
-                  // LOGO
-                  // =========================
-                  Image.asset(
-                    "assets/logo.png",
-                    height: 70,
-                  ),
-
-                  const SizedBox(
-                    height: 12,
-                  ),
-
-                  // =========================
                   // TITLE
-                  // =========================
                   const Text(
                     "Join JejakCerita!",
-
                     style: TextStyle(
-                      fontSize: 26,
-
-                      fontWeight:
-                          FontWeight.bold,
-
-                      color:
-                          Color(0xFF1C2A3A),
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF1C2A3A),
                     ),
                   ),
-
-                  const SizedBox(
-                    height: 30,
+                  const SizedBox(height: 4),
+                  const Text(
+                    "Create your account to get started.",
+                    style: TextStyle(fontSize: 13, color: Colors.black45),
                   ),
 
-                  // =========================
+                  const SizedBox(height: 20),
+
                   // EMAIL
-                  // =========================
                   _inputField(
-                    icon:
-                        Icons.email_outlined,
-
-                    hint:
-                        "Enter your email",
-
                     label: "Email",
-
-                    controller:
-                        emailController,
+                    hint: "Enter your email",
+                    icon: Icons.email_outlined,
+                    controller: emailController,
                   ),
 
-                  const SizedBox(
-                    height: 16,
-                  ),
+                  const SizedBox(height: 12),
 
-                  // =========================
                   // PASSWORD
-                  // =========================
                   _inputField(
-                    icon:
-                        Icons.lock_outline,
-
-                    hint:
-                        "Create a password",
-
-                    label:
-                        "Password",
-
+                    label: "Password",
+                    hint: "Create a password",
+                    icon: Icons.lock_outline,
                     obscure: true,
-
-                    controller:
-                        passController,
+                    controller: passController,
                   ),
 
-                  const SizedBox(
-                    height: 16,
-                  ),
+                  const SizedBox(height: 12),
 
-                  // =========================
                   // CONFIRM PASSWORD
-                  // =========================
                   _inputField(
-                    icon:
-                        Icons.lock_outline,
-
-                    hint:
-                        "Confirm your password",
-
-                    label:
-                        "Confirm Password",
-
+                    label: "Confirm Password",
+                    hint: "Confirm your password",
+                    icon: Icons.lock_outline,
                     obscure: true,
-
-                    controller:
-                        confirmPassController,
+                    controller: confirmPassController,
                   ),
 
-                  const SizedBox(
-                    height: 28,
-                  ),
+                  const SizedBox(height: 20),
 
-                  // =========================
                   // SIGN UP BUTTON
-                  // =========================
                   SizedBox(
-                    width:
-                        double.infinity,
-
+                    width: double.infinity,
                     height: 50,
-
                     child: ElevatedButton(
-
-                      onPressed:
-                          isLoading
-                              ? null
-                              : register,
-
-                      style:
-                          ElevatedButton.styleFrom(
-                        backgroundColor:
-                            const Color(
-                          0xFF34A853,
-                        ),
-
-                        shape:
-                            RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(
-                            8,
-                          ),
+                      onPressed: isLoading ? null : register,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFF34A853),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-
                       child: isLoading
-
-                          ? const CircularProgressIndicator(
-                              color:
-                                  Colors.white,
+                          ? const SizedBox(
+                              width: 22,
+                              height: 22,
+                              child: CircularProgressIndicator(
+                                color: Colors.white,
+                                strokeWidth: 2.5,
+                              ),
                             )
-
                           : const Text(
                               "Sign Up",
-
-                              style:
-                                  TextStyle(
-                                fontSize:
-                                    16,
-
-                                fontWeight:
-                                    FontWeight.w600,
-
-                                color:
-                                    Colors.white,
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w600,
+                                color: Colors.white,
                               ),
                             ),
                     ),
                   ),
 
-                  const SizedBox(
-                    height: 20,
-                  ),
+                  const SizedBox(height: 16),
 
-                  // =========================
-                  // TEXT
-                  // =========================
-                  const Text(
-                    "Or sign up with",
-
-                    style: TextStyle(
-                      fontSize: 14,
-
-                      color:
-                          Colors.black54,
-                    ),
-                  ),
-
-                  const SizedBox(
-                    height: 14,
-                  ),
-
-                  // =========================
-                  // GOOGLE BUTTON
-                  // =========================
-                  SizedBox(
-                    width:
-                        double.infinity,
-
-                    height: 50,
-
-                    child: OutlinedButton(
-
-                      onPressed:
-                          isLoading
-                              ? null
-                              : signInWithGoogle,
-
-                      style:
-                          OutlinedButton.styleFrom(
-                        backgroundColor:
-                            Colors.white,
-
-                        side: BorderSide(
-                          color:
-                              Colors.grey.shade300,
+                  // DIVIDER
+                  Row(
+                    children: [
+                      const Expanded(child: Divider()),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        child: Text(
+                          "Or sign up with",
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: Colors.grey.shade500,
+                          ),
                         ),
                       ),
+                      const Expanded(child: Divider()),
+                    ],
+                  ),
 
+                  const SizedBox(height: 14),
+
+                  // GOOGLE BUTTON
+                  SizedBox(
+                    width: double.infinity,
+                    height: 50,
+                    child: OutlinedButton(
+                      onPressed: isLoading ? null : signInWithGoogle,
+                      style: OutlinedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        side: BorderSide(color: Colors.grey.shade300),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
                       child: Row(
-                        mainAxisAlignment:
-                            MainAxisAlignment.center,
-
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-
-                          Image.asset(
-                            "assets/google.png",
-                            height: 22,
-                          ),
-
-                          const SizedBox(
-                            width: 10,
-                          ),
-
+                          Image.asset("assets/google.png", height: 20),
+                          const SizedBox(width: 10),
                           const Text(
                             "Google",
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.black87,
+                            ),
                           ),
                         ],
                       ),
                     ),
                   ),
 
-                  const SizedBox(
-                    height: 28,
-                  ),
+                  const Spacer(),
 
-                  // =========================
-                  // LOGIN REDIRECT
-                  // =========================
-                  Row(
-                    mainAxisAlignment:
-                        MainAxisAlignment.center,
-
-                    children: [
-
-                      const Text(
-                        "Already have an account?",
-
-                        style: TextStyle(
-                          fontSize: 15,
-                          color:
-                              Colors.black54,
-                        ),
-                      ),
-
-                      TextButton(
-                        onPressed: () {
-                          Navigator.pop(
-                            context,
-                          );
-                        },
-
-                        child: const Text(
-                          "Login",
-
-                          style: TextStyle(
-                            fontSize: 15,
-
-                            fontWeight:
-                                FontWeight.bold,
+                  // LOGIN LINK
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 28),
+                    child: Center(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Text(
+                            "Already have an account?",
+                            style: TextStyle(fontSize: 13, color: Colors.black54),
                           ),
-                        ),
+                          const SizedBox(width: 4),
+                          GestureDetector(
+                            onTap: () => Navigator.pop(context),
+                            child: Text(
+                              "Login",
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: Colors.blue.shade700,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-
-                  const SizedBox(
-                    height: 20,
+                    ),
                   ),
                 ],
               ),
@@ -654,94 +376,41 @@ class _RegisterPageState
     );
   }
 
-  // =========================
-  // INPUT FIELD
-  // =========================
   Widget _inputField({
-
-    required IconData icon,
-
-    required String hint,
-
     required String label,
-
-    required TextEditingController
-        controller,
-
+    required String hint,
+    required IconData icon,
+    required TextEditingController controller,
     bool obscure = false,
   }) {
-
     return Column(
-      crossAxisAlignment:
-          CrossAxisAlignment.start,
-
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-
         Text(
           label,
-
           style: const TextStyle(
-            fontSize: 14,
-
-            fontWeight:
-                FontWeight.w600,
-
-            color:
-                Color(0xFF1C2A3A),
+            fontSize: 13,
+            fontWeight: FontWeight.w600,
+            color: Color(0xFF1C2A3A),
           ),
         ),
-
-        const SizedBox(
-          height: 8,
-        ),
-
+        const SizedBox(height: 6),
         Container(
-          height: 55,
-
-          padding:
-              const EdgeInsets.symmetric(
-            horizontal: 12,
-          ),
-
+          height: 50,
+          padding: const EdgeInsets.symmetric(horizontal: 12),
           decoration: BoxDecoration(
-            borderRadius:
-                BorderRadius.circular(
-              8,
-            ),
-
-            border: Border.all(
-              color:
-                  Colors.grey.shade300,
-            ),
-
             color: Colors.white,
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: Colors.grey.shade300),
           ),
-
           child: TextField(
             controller: controller,
-
             obscureText: obscure,
-
-            decoration:
-                InputDecoration(
-
-              icon: Icon(
-                icon,
-
-                color:
-                    Colors.black54,
-              ),
-
-              border:
-                  InputBorder.none,
-
+            decoration: InputDecoration(
+              icon: Icon(icon, size: 20, color: Colors.black45),
+              border: InputBorder.none,
               hintText: hint,
-
-              hintStyle:
-                  const TextStyle(
-                color:
-                    Colors.black45,
-              ),
+              hintStyle: const TextStyle(fontSize: 13, color: Colors.black38),
             ),
           ),
         ),
